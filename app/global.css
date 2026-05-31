@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  body {
+    @apply bg-brand-slate-950 text-brand-slate-100 antialiased overflow-x-hidden selection:bg-brand-gold-500 selection:text-brand-slate-950;
+  }
+
+  /* Custom scrollbar for modern premium feel */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-slate-950;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-slate-800 rounded-full border-2 border-brand-slate-950 hover:bg-brand-gold-600 transition-colors duration-200;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-brand-gold-300 via-brand-gold-400 to-brand-gold-200 bg-clip-text text-transparent;
+  }
+  .text-gradient-steel {
+    @apply bg-gradient-to-r from-brand-steel-300 via-brand-steel-400 to-brand-steel-200 bg-clip-text text-transparent;
+  }
+  .glass-card {
+    @apply bg-brand-slate-900/60 backdrop-blur-md border border-brand-slate-800/80 shadow-2xl;
+  }
+  .glass-card-hover {
+    @apply hover:bg-brand-slate-900/80 hover:border-brand-gold-500/30 transition-all duration-300 hover:shadow-brand-gold-500/5;
+  }
+}
